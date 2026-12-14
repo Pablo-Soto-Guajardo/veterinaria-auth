@@ -6,7 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 // Tabla USUARIO del modelo de datos (Anexo 1).
-// Vive en la base veterinaria_auth: el backend Tienda solo conoce
+// Vive en la base veterinaria_auth: Catálogo y Ventas solo conocen
 // al usuario por el correo que viaja dentro del JWT.
 @Entity @Table(name = "usuario")
 @Getter @Setter

@@ -1,7 +1,7 @@
 # Veterinaria San Marcos – Auth API
 
 Backend de **autenticación y usuarios** de la tienda Veterinaria San Marcos
-(DSY1104 Desarrollo FullStack II – Evaluación 3, Grupo 5).
+(DSY1104 Desarrollo FullStack II – Evaluación Final Transversal, Grupo 5).
 
 | Dato | Valor |
 |------|-------|
@@ -11,8 +11,9 @@ Backend de **autenticación y usuarios** de la tienda Veterinaria San Marcos
 | Swagger | http://localhost:8081/swagger-ui/index.html |
 | Tecnologías | Java 17, Spring Boot 4.1.2, Spring Security, Spring Data JPA, JJWT 0.12.6, springdoc 3.2.0 |
 
-Este servicio es el **único que firma** los JWT. El backend
-[veterinaria-tienda](../veterinaria-tienda) solo los valida con el mismo `JWT_SECRET` (Guía 17).
+Este servicio es el **único que firma** los JWT. Los microservicios
+[veterinaria-catalogo](https://github.com/Pablo-Soto-Guajardo/veterinaria-catalogo) y [veterinaria-ventas](https://github.com/Pablo-Soto-Guajardo/veterinaria-ventas)
+solo los validan con el mismo `JWT_SECRET` (Guía 17).
 
 ## Roles
 
@@ -56,7 +57,7 @@ incorrectas, `403` rol sin permiso, `404` no existe, `409` regla de negocio (RUN
 Requisitos: JDK 17 o superior y MySQL (o MariaDB) encendido.
 
 ```powershell
-# 1. Generar UNA vez el secreto compartido (Guía 17) y usar el mismo valor en Tienda
+# 1. Generar UNA vez el secreto compartido (Guía 17) y usar el mismo valor en Catálogo y Ventas
 $bytes = New-Object byte[] 32
 [Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
 $secretoJwt = [Convert]::ToBase64String($bytes)
